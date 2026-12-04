@@ -1,5 +1,24 @@
-SYE3104 AUTOMATED PRE-DEPLOYMENT QA & LINK AUDIT — FLUFF CAKES
+================================================================================
+SUPERSEDED - RETAINED FOR HISTORY ONLY - NOT EVIDENCE FOR THE DELIVERED SITE
+================================================================================
+This audit was run on 2026-11-14 14:15:48 against an EARLIER 4-file static
+prototype (index.html, about.html, services.html, contact.html + styles.css,
+66,836 bytes total). That prototype was replaced during the build by the React
+single-page application that was actually delivered. This file therefore does
+NOT describe the delivered product and must not be cited as evidence for it.
+
+The two references below to "Total Website Folder Payload: 66836 bytes" and
+"PASS" apply only to that discarded prototype.
+
+For evidence about the delivered site, use:
+  04_Testing_and_Updates/2026-12-04_live_build_audit.txt        (live HTTP audit)
+  04_Testing_and_Updates/2026-12-04_responsive_render_check.txt  (browser render)
+  06_Post_Submission_Review/2026-12-04_live_deployment_measurement.json
+================================================================================
+
+SYE3104 AUTOMATED PRE-DEPLOYMENT QA & LINK AUDIT - FLUFF CAKES
 Audit Timestamp: 2026-11-14 14:15:48
+Audit Target  : EARLIER STATIC 4-FILE PROTOTYPE (superseded, not delivered)
 ----------------------------------------------------------------
 index.html      | Size:  4538 B | Viewport: True | Title: Home | Fluff Cakes | Broken: 0
 about.html      | Size:  4119 B | Viewport: True | Title: About Us | Fluff Cakes | Broken: 0
@@ -8,3 +27,4 @@ contact.html    | Size:  4443 B | Viewport: True | Title: Order Info & FAQ | Flu
 ----------------------------------------------------------------
 Total Website Folder Payload: 66836 bytes (65.3 KB) [Threshold <= 250 KB: PASS]
 Overall QA Result: PASS (0 broken links)
+[Result applies to the superseded prototype only]

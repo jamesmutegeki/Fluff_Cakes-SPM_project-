@@ -1,0 +1,82 @@
+FLUFF CAKES - POST-SUBMISSION RESPONSIVE & ROUTE RENDER CHECK
+========================================================================
+Site          : https://fluff-cakes-zz9u.arcada.app/
+Checked on    : 2026-12-04 (UTC), browser automation against the live build
+Engine        : Chromium via Playwright, viewports 360x800 and 1280x800
+Purpose       : Verify the four delivered routes render, that the navigation and the
+                images resolve on the deployed build, and that no layout overflows
+                horizontally at mobile or desktop width.
+HTTP status   : All four routes return HTTP 200 (see 2026-12-04_live_build_audit.txt).
+                The browser reached the same four routes by hash navigation, which
+                reuses the single application shell and therefore does not re-issue
+                a document request.
+
+1. ROUTE RENDER AND LAYOUT
+------------------------------------------------------------------------
+  Route    Document title                     360px      1280px
+  ------   --------------------------------   --------   --------
+  #/       Fluff Cakes | Handcrafted Cakes    no overflow  no overflow
+           & Sweet Celebrations
+  #/about  About | Fluff Cakes                no overflow  no overflow
+  #/menu   Cake Menu & Packages | Fluff Cakes no overflow  no overflow
+  #/order  Order Info & FAQ | Fluff Cakes    no overflow  no overflow
+
+  Method: document.documentElement.scrollWidth compared with window.innerWidth.
+  At 360px the scroll width was 345px and at 1280px it was 1265px, the 15px
+  difference in each case being the scrollbar. No route scrolls horizontally and
+  no text is clipped.
+
+2. NAVIGATION (present and identical on every route)
+------------------------------------------------------------------------
+  Home | About | Cake Menu | Order Info & FAQ | Order now
+  6 link elements, no dead navigation entries on any route.
+
+3. IMAGE RESOLUTION
+------------------------------------------------------------------------
+  Route    <img> elements   Loaded after full-page scroll   Broken
+  ------   ---------------   -----------------------------   ------
+  #/              11                   11 (11/11)              0
+  #/about         11                   11 (11/11)              0
+  #/menu          14                   14 (14/14)              0
+  #/order          2                    2 (2/2)                0
+
+  The pages use native lazy loading, so an image that is still below the fold
+  reports itself as not yet loaded. Each route was scrolled to the bottom and
+  back before counting, after which every image resolved. No request failed and
+  no image returned a broken result.
+
+4. ORDER ENQUIRY FORM (/#/order)
+------------------------------------------------------------------------
+  1 form, 9 controls:
+    YOUR FIRST NAME                    text input
+    OCCASION                           select  (Birthday, Wedding, Anniversary, ...)
+    CAKE OR PACKAGE                    select  (Not sure yet, Petite pack, ...)
+    FLAVOUR                            select  (Dark chocolate, Vanilla bean, ...)
+    DATE NEEDED                        date input
+    NUMBER OF GUESTS                   number input
+    DESIGN IDEAS, MESSAGE ON CAKE,     textarea
+    ALLERGIES
+    Pick-up / Delivery                 collection-method toggle (2 buttons)
+
+  The form is a client-controlled React form that posts to the serverless
+  /api/orders route. The endpoint accepts unauthenticated writes and also
+  returns stored records to any visitor; that defect is logged as ISS-04 and
+  risk R7 and is not closed.
+
+5. CONSOLE
+------------------------------------------------------------------------
+  Console errors captured across all four routes at both viewports: 0
+  Failed network requests captured: 0
+
+6. CAPTURES
+------------------------------------------------------------------------
+  2026-12-04_mobile360_home.png
+  2026-12-04_mobile360_about.png
+  2026-12-04_mobile360_menu.png
+  2026-12-04_mobile360_order.png
+  2026-12-04_desktop1280_home.png
+  2026-12-04_desktop1280_about.png
+  2026-12-04_desktop1280_menu.png
+  2026-12-04_desktop1280_order.png
+
+END OF CHECK

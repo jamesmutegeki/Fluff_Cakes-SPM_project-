@@ -1,0 +1,225 @@
+{
+  "measured_at_utc": "2026-12-04T10:30:41+00:00",
+  "base_url": "https://fluff-cakes-zz9u.arcada.app/",
+  "measurement_method": "HTTP GET/HEAD with Accept-Encoding: identity; decoded resource sizes, so figures are independent of host compression settings. index.html is measured as a browser receives it and therefore includes the 367-byte analytics beacon the hosting platform injects; the authored entry document is 30,496 bytes.",
+  "application_shell": {
+    "index.html": {
+      "path": "/",
+      "status": 200,
+      "decoded_bytes": 30863,
+      "content_encoding_offered": "accept-encoding",
+      "last_modified": "Wed, 25 Nov 2026 19:39:14 GMT"
+    },
+    "app.js": {
+      "path": "/assets/index-WOlE_ptt.js",
+      "status": 200,
+      "decoded_bytes": 330547,
+      "content_encoding_offered": "accept-encoding",
+      "last_modified": "Mon, 23 Nov 2026 23:18:53 GMT"
+    },
+    "app.css": {
+      "path": "/assets/index-Cexk_NLL.css",
+      "status": 200,
+      "decoded_bytes": 53338,
+      "content_encoding_offered": "accept-encoding",
+      "last_modified": "Tue, 01 Dec 2026 20:35:46 GMT"
+    },
+    "favicon.svg": {
+      "path": "/favicon.svg",
+      "status": 200,
+      "decoded_bytes": 531,
+      "content_encoding_offered": null,
+      "last_modified": "Fri, 04 Dec 2026 08:01:03 GMT"
+    }
+  },
+  "application_shell_decoded_bytes": 415279,
+  "application_shell_KB": 405.5,
+  "application_shell_wire_bytes": {
+    "index.html": 30496,
+    "app.js": 330547,
+    "app.css": 53338,
+    "favicon.svg": 531
+  },
+  "images": {
+    "/images/baker-story.jpg": {
+      "status": 200,
+      "decoded_bytes": 153711,
+      "last_modified": "Tue, 01 Dec 2026 20:35:50 GMT"
+    },
+    "/images/baker2.jpg": {
+      "status": 200,
+      "decoded_bytes": 154114,
+      "last_modified": "Tue, 01 Dec 2026 20:37:25 GMT"
+    },
+    "/images/birthday.jpg": {
+      "status": 200,
+      "decoded_bytes": 111471,
+      "last_modified": "Sat, 28 Nov 2026 06:23:06 GMT"
+    },
+    "/images/biscuit.jpg": {
+      "status": 200,
+      "decoded_bytes": 59002,
+      "last_modified": "Sat, 28 Nov 2026 06:25:46 GMT"
+    },
+    "/images/blue.jpg": {
+      "status": 200,
+      "decoded_bytes": 183249,
+      "last_modified": "Tue, 01 Dec 2026 20:37:25 GMT"
+    },
+    "/images/floral.jpg": {
+      "status": 200,
+      "decoded_bytes": 51013,
+      "last_modified": "Fri, 04 Dec 2026 08:01:09 GMT"
+    },
+    "/images/giant.jpg": {
+      "status": 200,
+      "decoded_bytes": 236177,
+      "last_modified": "Sat, 28 Nov 2026 06:25:46 GMT"
+    },
+    "/images/hero.jpg": {
+      "status": 200,
+      "decoded_bytes": 58912,
+      "last_modified": "Thu, 26 Nov 2026 13:48:59 GMT"
+    },
+    "/images/layered.jpg": {
+      "status": 200,
+      "decoded_bytes": 163856,
+      "last_modified": "Thu, 26 Nov 2026 15:02:55 GMT"
+    },
+    "/images/pink.jpg": {
+      "status": 200,
+      "decoded_bytes": 279509,
+      "last_modified": "Sat, 28 Nov 2026 06:23:06 GMT"
+    },
+    "/images/strawberry.jpg": {
+      "status": 200,
+      "decoded_bytes": 473635,
+      "last_modified": "Sat, 28 Nov 2026 06:25:46 GMT"
+    },
+    "/images/table.jpg": {
+      "status": 200,
+      "decoded_bytes": 373877,
+      "last_modified": "Fri, 04 Dec 2026 08:01:10 GMT"
+    },
+    "/images/table2.jpg": {
+      "status": 200,
+      "decoded_bytes": 268786,
+      "last_modified": "Tue, 01 Dec 2026 20:38:30 GMT"
+    },
+    "/images/tiered.jpg": {
+      "status": 200,
+      "decoded_bytes": 138949,
+      "last_modified": "Sat, 28 Nov 2026 06:25:46 GMT"
+    },
+    "/images/wedding.jpg": {
+      "status": 200,
+      "decoded_bytes": 135898,
+      "last_modified": "Sat, 28 Nov 2026 06:23:06 GMT"
+    }
+  },
+  "image_count": 15,
+  "image_total_decoded_bytes": 2842159,
+  "image_total_KB": 2775.5,
+  "image_total_MB": 2.71,
+  "largest_image": {
+    "path": "/images/strawberry.jpg",
+    "decoded_bytes": 473635,
+    "KB": 462.5
+  },
+  "images_over_250KB": [
+    "/images/strawberry.jpg",
+    "/images/table.jpg",
+    "/images/pink.jpg",
+    "/images/table2.jpg"
+  ],
+  "routes": [
+    {
+      "route": "#/",
+      "status": 200,
+      "decoded_bytes": 30863
+    },
+    {
+      "route": "#/about",
+      "status": 200,
+      "decoded_bytes": 30863
+    },
+    {
+      "route": "#/menu",
+      "status": 200,
+      "decoded_bytes": 30863
+    },
+    {
+      "route": "#/order",
+      "status": 200,
+      "decoded_bytes": 30863
+    }
+  ],
+  "internal_links_checked": 10,
+  "broken_links": [],
+  "api": {
+    "/api/content": {
+      "status": 200,
+      "decoded_bytes": 10135,
+      "shape": "object, 16 top-level keys"
+    },
+    "/api/orders": {
+      "status": 200,
+      "decoded_bytes": 2048,
+      "shape": "array, 4 rows",
+      "authentication_required": false,
+      "response_fields": [
+        "created_at",
+        "flavour",
+        "guests",
+        "id",
+        "item",
+        "message",
+        "method",
+        "name",
+        "needed_date",
+        "notes",
+        "occasion",
+        "ref"
+      ],
+      "rows_returned": 4,
+      "order_references": [
+        "FC-0004",
+        "FC-0003",
+        "FC-0002",
+        "FC-0001"
+      ],
+      "submission_timestamps": [
+        "2026-12-04T08:58:40.190226+00:00",
+        "2026-11-22T04:25:34.313403+00:00",
+        "2026-11-22T04:25:28.069345+00:00",
+        "2026-11-21T23:15:27.733705+00:00"
+      ],
+      "pii_note": "Customer names, occasion, needed date, guest count, collection method and free-text notes were read for the exposure check but are deliberately NOT stored in this file or in the submitted evidence pack.",
+      "row_provenance": "Of the rows returned, 3 are genuine sponsor enquiries dated 21-22 Nov 2026. The 4th is a verification record created by the reviewer's own POST test on 4 Dec 2026 while confirming that the endpoint accepts unauthenticated writes; the endpoint exposes no delete or update route (PATCH, PUT and DELETE all return 405), so that verification record could not be removed and is reported here instead of being hidden.",
+      "method_post_status": 400,
+      "method_patch_status": 405,
+      "method_put_status": 405,
+      "method_delete_status": 405
+    }
+  },
+  "full_browse_decoded_bytes": 3257438,
+  "full_browse_MB": 3.11,
+  "charter_total_payload_target_bytes": 256000,
+  "charter_per_image_target_bytes": 256000,
+  "findings": [
+    {
+      "id": "ISS-03",
+      "severity": "Medium",
+      "finding": "Full-browse payload 3,257,438 bytes (3.11 MB) exceeds the 250 KB total-payload target.",
+      "per_image": "4 of 15 referenced images exceed the 250 KB per-image target; largest is /images/strawberry.jpg at 473,635 bytes.",
+      "status": "OPEN - carried into the Phase-2 backlog. No redeploy credentials available on the review machine, so the fix could not be applied and verified."
+    },
+    {
+      "id": "ISS-04",
+      "severity": "High",
+      "finding": "GET /api/orders returns stored customer enquiry records to any visitor with no authentication.",
+      "rows_returned": 4,
+      "status": "OPEN - the endpoint has no authentication and only POST is accepted for writes; the records could not be deleted from the review machine because no service-role credential or project reference was available."
+    }
+  ]
+}

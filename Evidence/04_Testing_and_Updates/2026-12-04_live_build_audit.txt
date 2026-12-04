@@ -1,0 +1,88 @@
+FLUFF CAKES - POST-SUBMISSION LIVE BUILD AUDIT
+========================================================================
+Audited URL : https://fluff-cakes-zz9u.arcada.app/
+Audited at  : 2026-12-04T10:30:41+00:00 (UTC)
+Method      : HTTP GET/HEAD with Accept-Encoding: identity, so every size below
+              is the decoded resource size a browser loads, independent of the
+              host's compression settings. Compressed wire sizes are noted
+              separately and are not added into the totals.
+Scope       : the delivered build only. This supersedes the earlier pre-deploy
+              link check, which audited a different, static 4-file HTML build.
+Note        : index.html is measured as a browser receives it and therefore
+              carries the 367-byte analytics beacon the hosting platform injects;
+              the authored entry document is 30,496 bytes.
+
+1. APPLICATION SHELL
+------------------------------------------------------------------------
+  index.html         30,863 bytes   HTTP 200   /
+  app.js            330,547 bytes   HTTP 200   /assets/index-WOlE_ptt.js
+  app.css            53,338 bytes   HTTP 200   /assets/index-Cexk_NLL.css
+  favicon.svg           531 bytes   HTTP 200   /favicon.svg
+  TOTAL             415,279 bytes  (405.5 KB)
+
+2. ROUTES (hash router, all served by the same application shell)
+------------------------------------------------------------------------
+  #/         HTTP 200   30,863 bytes
+  #/about    HTTP 200   30,863 bytes
+  #/menu     HTTP 200   30,863 bytes
+  #/order    HTTP 200   30,863 bytes
+
+3. INTERNAL LINK CHECK
+------------------------------------------------------------------------
+  Internal links checked : 10
+  Broken (non-200) links : 0
+
+4. IMAGES REFERENCED BY THE DEPLOYED BUILD
+------------------------------------------------------------------------
+  /images/baker-story.jpg        153,711 bytes  HTTP 200
+  /images/baker2.jpg             154,114 bytes  HTTP 200
+  /images/birthday.jpg           111,471 bytes  HTTP 200
+  /images/biscuit.jpg             59,002 bytes  HTTP 200
+  /images/blue.jpg               183,249 bytes  HTTP 200
+  /images/floral.jpg              51,013 bytes  HTTP 200
+  /images/giant.jpg              236,177 bytes  HTTP 200
+  /images/hero.jpg                58,912 bytes  HTTP 200
+  /images/layered.jpg            163,856 bytes  HTTP 200
+  /images/pink.jpg               279,509 bytes  HTTP 200  <-- over 250 KB
+  /images/strawberry.jpg         473,635 bytes  HTTP 200  <-- over 250 KB
+  /images/table.jpg              373,877 bytes  HTTP 200  <-- over 250 KB
+  /images/table2.jpg             268,786 bytes  HTTP 200  <-- over 250 KB
+  /images/tiered.jpg             138,949 bytes  HTTP 200
+  /images/wedding.jpg            135,898 bytes  HTTP 200
+  TOTAL (15 images)            2,842,159 bytes  (2.71 MB)
+  Largest image: /images/strawberry.jpg at 473,635 bytes (462.5 KB)
+  Images over the 250 KB per-image target: 4
+
+5. API SURFACE
+------------------------------------------------------------------------
+  GET  /api/content  HTTP 200  object, 16 top-level keys  10,135 bytes
+  GET  /api/orders   HTTP 200  array, 4 rows
+       authentication required: False
+       response fields: created_at, flavour, guests, id, item, message, method, name, needed_date, notes, occasion, ref
+       write methods: POST=400, PATCH=405, PUT=405, DELETE=405
+       Customer names, occasion, needed date, guest count, collection method and free-text notes were read for the exposure check but are deliberately NOT stored in this file or in the submitted evidence pack.
+       Of the rows returned, 3 are genuine sponsor enquiries dated 21-22 Nov 2026. The 4th is a verification record created by the reviewer's own POST test on 4 Dec 2026 while confirming that the endpoint accepts unauthenticated writes; the endpoint exposes no delete or update route (PATCH, PUT and DELETE all return 405), so that verification record could not be removed and is reported here instead of being hidden.
+
+6. PAYLOAD SUMMARY
+------------------------------------------------------------------------
+  Application shell                   415,279 bytes
+  Referenced images (15)             2,842,159 bytes
+  Full-browse payload               3,257,438 bytes  (3.11 MB)
+  Charter target                      256,000 bytes  (250 KB)
+
+7. FINDINGS
+------------------------------------------------------------------------
+  [ISS-03] severity Medium - OPEN - carried into the Phase-2 backlog. No redeploy credentials available on the review machine, so the fix could not be applied and verified.
+       Full-browse payload 3,257,438 bytes (3.11 MB) exceeds the 250 KB total-payload target.
+       4 of 15 referenced images exceed the 250 KB per-image target; largest is /images/strawberry.jpg at 473,635 bytes.
+  [ISS-04] severity High - OPEN - the endpoint has no authentication and only POST is accepted for writes; the records could not be deleted from the review machine because no service-role credential or project reference was available.
+       GET /api/orders returns stored customer enquiry records to any visitor with no authentication.
+
+8. COMPRESSION ON THE WIRE (recorded for reference, not added to totals)
+------------------------------------------------------------------------
+  index.html         30,496 bytes  content-encoding: zstd
+  app.js            330,547 bytes  content-encoding: br
+  app.css            53,338 bytes  content-encoding: br
+  favicon.svg           531 bytes  content-encoding: zstd
+
+END OF AUDIT
