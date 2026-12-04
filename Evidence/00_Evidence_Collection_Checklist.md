@@ -37,7 +37,7 @@ Save all dated screenshots, exported logs, receipts, and sign-offs inside the nu
 
 ## `05_Deployment_and_Handover/` (Days 13–14)
 - [ ] `2026-11-26_Live_Site_Screenshot.png` — Screenshot of the public `https://fluff-cakes-zz9u.arcada.app/` URL working externally. Route captures already filed under `04_Testing_and_Updates/` are dated 4 Dec 2026 and are labelled as post-submission.
-- [ ] `2026-11-27_Sponsor_Acceptance_Signoff.png` — Signed acceptance sheet or dated Sponsor WhatsApp/email confirmation.
+- [ ] `2026-11-27_Sponsor_Acceptance_Signoff.png` — Signed acceptance sheet or dated Sponsor WhatsApp/email confirmation. **Held by the PM, to be filed tonight.** The Charter sign-off cells and the Closure Package signature cell already point at this filename.
 - [ ] `2026-11-27_Sponsor_Handover_Guide.pdf` — The 1-page sponsor handover guide referenced in the Charter and the Closure Package.
 
 ## `06_Post_Submission_Review/` (verification performed after submission)
@@ -53,7 +53,7 @@ Save all dated screenshots, exported logs, receipts, and sign-offs inside the nu
 ## Open items that must be closed before the Friday 11:59 PM deadline
 
 1. **Lecturer approval screenshot** (`2026-11-16_Lecturer_Scope_Approval_Reply.png`) — the date is documented, the image is not filed.
-2. **Sponsor acceptance signature and date** — the Charter sign-off cells and the Closure Package acceptance row are blank because no acceptance artefact could be verified.
+2. **Sponsor acceptance** (`2026-11-27_Sponsor_Acceptance_Signoff.png`) — held by the PM, to be filed tonight. The Charter and Closure Package already reference it.
 3. **MoMo receipts** (`2026-11-25_Mobile_Data_Receipts_MoMo.png`) — the actual spend of UGX 20,000 is recorded, but the receipts are not filed.
-4. **ISS-03 (open)** — full-browse payload 3,257,438 bytes (3.11 MB) against the 250 KB target, and 4 of 15 images above the 250 KB per-image threshold. Fixing it needs a redeploy, and no deployment credential was available on the review machine.
+4. **ISS-03 (open)** — full-browse payload 3,257,438 bytes (3.11 MB) against the 250 KB target, and 4 of 15 images above the 250 KB per-image threshold. Fixing it needs a redeploy, and no deployment credential was available on the review machine. The compressed image set in the submission ZIP would bring the largest image to 120,440 bytes; copying it over `website/public/images` and redeploying closes it.
 5. **ISS-04 (open)** — `GET /api/orders` returns stored customer enquiry records to any visitor without authentication. This is a release blocker before sponsor handover; it needs a service-role credential and a redeploy.
